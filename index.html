@@ -64,7 +64,7 @@ button.btn{font:inherit;font-size:13px;color:var(--green);background:var(--soft)
 button.btn:hover{border-color:var(--green-2)}
 
 /* Tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
 .tabs a{display:block;text-align:center;text-decoration:none;background:var(--card);border:1px solid var(--line);color:var(--green);font-weight:750;border-radius:11px;padding:8px 3px;line-height:1.25;transition:background .15s,color .15s}
 .tabs a small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
 .tabs a.active{background:var(--green);border-color:var(--green);color:var(--card)}
@@ -153,6 +153,97 @@ button.btn:hover{border-color:var(--green-2)}
 footer{font-size:12px;color:var(--muted);padding:6px 0 34px}
 footer p{margin:6px 0}
 
+/* 口袋名單 */
+:root{--c-food:#c2571b;--c-sight:#246eb9;--c-shop:#2b8a57;--c-sweet:#c44569;--map-bg:#f3f7f5;--map-box:#ffffff;--map-river:#b9dce8;--map-canal:#c3e3d3;--map-rail:#9aa8a2;--map-title:#163f36}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-food:#f0955a;--c-sight:#79a9ea;--c-shop:#62c48f;--c-sweet:#ea8aa6;--map-bg:#16201b;--map-box:#1d2822;--map-river:#2b4a58;--map-canal:#24453a;--map-rail:#5b6a63;--map-title:#b9dccb}}
+:root[data-theme="dark"]{--c-food:#f0955a;--c-sight:#79a9ea;--c-shop:#62c48f;--c-sweet:#ea8aa6;--map-bg:#16201b;--map-box:#1d2822;--map-river:#2b4a58;--map-canal:#24453a;--map-rail:#5b6a63;--map-title:#b9dccb}
+.spots{margin:8px 0 18px;scroll-margin-top:72px}
+.spots-head h2{font-size:21px;margin:6px 0 2px}
+.spots-head p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.ovmap{margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.ovmap figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-size:13px;margin-bottom:8px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.ldot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.ldot.c-food{background:var(--c-food)}.ldot.c-sight{background:var(--c-sight)}.ldot.c-shop{background:var(--c-shop)}.ldot.c-sweet{background:var(--c-sweet)}
+.ovmap-scroll{overflow-x:auto;border-radius:10px;-webkit-overflow-scrolling:touch}
+.overview-svg{display:block;width:100%;min-width:720px;height:auto}
+.overview-svg [fill="#f3f7f5"]{fill:var(--map-bg)}
+.overview-svg [fill="#ffffff"]{fill:var(--map-box)}
+.overview-svg [stroke="#b8cbc3"]{stroke:var(--line)}
+.overview-svg [stroke="#b9dce8"]{stroke:var(--map-river)}
+.overview-svg [stroke="#c3e3d3"]{stroke:var(--map-canal)}
+.overview-svg [stroke="#9aa8a2"],.overview-svg [stroke="#7d8c86"]{stroke:var(--map-rail)}
+.overview-svg [fill="#163f36"]{fill:var(--map-title)}
+.overview-svg [fill="#1f2421"]{fill:var(--ink)}
+.overview-svg [fill="#5e6b65"],.overview-svg [fill="#4f889c"],.overview-svg [fill="#4d8268"]{fill:var(--muted)}
+.overview-svg [fill="#354f47"]{fill:var(--green)}
+.overview-svg text[fill="#fff"]{fill:var(--card)}
+.overview-svg [stroke="#fff"]{stroke:var(--card)}
+.overview-svg [fill="#d96b27"]{fill:var(--c-food)}
+.overview-svg [fill="#246eb9"]{fill:var(--c-sight)}
+.overview-svg [fill="#2b8a57"]{fill:var(--c-shop)}
+.overview-svg [fill="#c44569"]{fill:var(--c-sweet)}
+.pin-group{cursor:pointer;transition:opacity .2s}
+.pin-group.off{opacity:.18}
+.pin-group:hover circle,.pin-group:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.pin-group:focus{outline:none}
+.ovmap-tip{font-size:12px;color:var(--muted);margin-top:6px}
+.swipe{display:none;margin-left:6px;color:var(--green)}
+.spot-controls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.search-row{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.search-row input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 11px}
+.search-row span{font-size:12px;white-space:nowrap}
+.frow{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 5px}
+@media(max-width:600px){.frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.frow::-webkit-scrollbar{display:none}}
+.fbtn{flex:none;font:inherit;font-size:12.5px;color:var(--green);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.fbtn.active{background:var(--green);border-color:var(--green);color:var(--card)}
+.spot-group{margin:0 0 16px}
+.spot-group h3{font-size:15px;margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
+.spot-group h3 small{font-size:12px;color:var(--muted);font-weight:500}
+.spot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.spot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:90px;box-shadow:var(--shadow);transition:box-shadow .3s,border-color .3s}
+.spot.flash{border-color:var(--green-2);box-shadow:0 0 0 3px var(--green-2)}
+.spot-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.spot h4{margin:0;font-size:15px;line-height:1.35}
+.rating{font-size:13px;font-weight:700;color:var(--sun);white-space:nowrap}
+.rating small{font-weight:500;color:var(--muted);margin-left:2px;font-size:11px}
+.spot-meta{display:flex;flex-wrap:wrap;gap:5px}
+.ctag,.sbadge,.planbadge{font-size:11px;border-radius:20px;padding:1px 8px;font-weight:600;text-decoration:none;border:1px solid}
+.ctag.c-food{color:var(--c-food)}.ctag.c-sight{color:var(--c-sight)}.ctag.c-shop{color:var(--c-shop)}.ctag.c-sweet{color:var(--c-sweet)}
+.sbadge{background:var(--soft);border-color:var(--line);color:var(--muted);font-weight:500}
+.planbadge{background:var(--green);border-color:var(--green);color:var(--card)}
+.spot p{margin:0;font-size:13px;color:var(--muted)}
+.spot .map{margin:auto 0 0}
+.spot[hidden],.spot-group[hidden]{display:none}
+
+/* 順路推薦 */
+.nearby{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:0 12px;background:var(--soft)}
+.nearby summary{cursor:pointer;padding:10px 0;font-weight:700;font-size:14px;color:var(--green)}
+.nearby summary small{font-weight:500;color:var(--muted);margin-left:8px;font-size:11px}
+.nearby[open]{padding-bottom:10px}
+.nb-row{margin:4px 0 8px}
+.nb-label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.chip small{color:var(--sun);font-weight:700;font-size:11px}
+.chip:hover{border-color:var(--green-2)}
+
+/* 購物清單 */
+.shop-form{display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;margin-bottom:8px}
+.shop-form input{min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.shop-list{list-style:none;margin:0 0 10px;padding:0}
+.shop-list li{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.shop-list label{flex:1;display:flex;gap:9px;align-items:flex-start;cursor:pointer;min-width:0}
+.shop-list input{width:17px;height:17px;accent-color:var(--green);flex:none;margin:3px 0 0}
+.shop-list input:checked + span{text-decoration:line-through;color:var(--muted)}
+.shop-list small{display:block;color:var(--muted);font-size:12px}
+.shop-list .shop-empty{color:var(--muted);font-size:13px}
+.shop-del{font:inherit;font-size:15px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:6px}
+.shop-del:hover{color:var(--bad-ink);background:var(--bad-bg)}
+@media(max-width:760px){.swipe{display:inline}}
+@media(min-width:761px){.overview-svg{min-width:0}}
+
 @media(max-width:600px){
   .dash{grid-template-columns:1fr}
   .flights{grid-template-columns:1fr}
@@ -165,12 +256,15 @@ footer p{margin:6px 0}
   .thumb{width:62px;height:52px}
   .day-body{padding:13px 13px 12px}
   .summary{gap:5px}.stat{padding:9px 7px}.stat b{font-size:13px}
-  .tabs{gap:5px}.tabs a{font-size:13px;padding:7px 2px}
+  .tabs{gap:4px}.tabs a{font-size:12.5px;padding:7px 1px}.tabs a small{font-size:10px}
   .hero{aspect-ratio:16/9}
   .pack{columns:1}
+  .shop-form{grid-template-columns:1fr 1fr}.shop-form button{grid-column:1/-1}
+  .spot-grid{grid-template-columns:1fr}
 }
+@media(max-width:400px){.tabs a .wx{display:none}}
 @media print{
-  .tabs,.toplink,.settings,.hero,.thumb,header .bgimg,.hcredit,.map{display:none!important}
+  .tabs,.toplink,.settings,.hero,.thumb,header .bgimg,.hcredit,.map,.ovmap,.spot-controls,.nearby,.shop-form,#shopClear,.shop-del{display:none!important}
   header{background:#24483c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
   .day{break-inside:avoid;border:0;box-shadow:none}
@@ -228,6 +322,7 @@ footer p{margin:6px 0}
   <a href="#day2">第二天<small data-tab-date="1">12/11 五</small></a>
   <a href="#day3">第三天<small data-tab-date="2">12/12 六</small></a>
   <a href="#day4">第四天<small data-tab-date="3">12/13 日</small></a>
+  <a href="#spots">口袋名單<small>32 個地點</small></a>
 </nav>
 
 <!-- ============ DAY 1 ============ -->
@@ -251,6 +346,7 @@ footer p{margin:6px 0}
     <div class="event"><div class="time">16:30–17:30</div><div><label><input type="checkbox"><span>飯店入住</span></label><p>建議住岡山站步行約5–10分鐘範圍，連住三晚。<i class="tag">住宿</i></p></div></div>
     <div class="event"><div class="time">17:30–18:30</div><div><label><input type="checkbox"><span>西川綠道公園</span></label><p><span data-sun-text="d1">傍晚散步、拍河道與城市燈光</span>；天候不佳可改逛車站周邊。<i class="tag">夜拍</i><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=西川緑道公園">📍地圖</a></p></div></div>
     <div class="event"><div class="time">18:30–20:00</div><div><label><input type="checkbox"><span>晚餐、自由活動</span></label><p>順便補充隔天早餐、飲水與健行小點心。<i class="tag">用餐</i><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=岡山駅">📍地圖</a></p></div></div>
+    <!-- NEARBY:BEGIN --><details class="nearby"><summary>🍽️ 順路推薦（8）<small>點名稱看口袋名單</small></summary><div class="nb-row"><span class="nb-label">晚餐候選（西川旁的市中心）</span><div class="chips"><a class="chip" href="#spot-isshoan" data-spot="spot-isshoan"><i class="ldot c-food"></i>麵酒一照庵 岡山本店<small>4.5★</small></a><a class="chip" href="#spot-koraku" data-spot="spot-koraku"><i class="ldot c-food"></i>Koraku<small>4.3★</small></a><a class="chip" href="#spot-komura" data-spot="spot-komura"><i class="ldot c-food"></i>石臼挽 手打蕎麦麺 小mura<small>4.2★</small></a><a class="chip" href="#spot-hitorinabe" data-spot="spot-hitorinabe"><i class="ldot c-food"></i>Shabu-shabu Sukiyaki Hitorinabe<small>4.8★</small></a><a class="chip" href="#spot-yakiniku" data-spot="spot-yakiniku"><i class="ldot c-food"></i>焼肉いかがで祥<small>4.6★</small></a></div></div><div class="nb-row"><span class="nb-label">順路補給</span><div class="chips"><a class="chip" href="#spot-public" data-spot="spot-public"><i class="ldot c-sweet"></i>PUBLIC BAKERY<small>4.5★</small></a><a class="chip" href="#spot-lawson" data-spot="spot-lawson"><i class="ldot c-shop"></i>LAWSON Okayama Symphony Store<small>3.2★</small></a><a class="chip" href="#spot-aeon" data-spot="spot-aeon"><i class="ldot c-shop"></i>永旺夢樂城 岡山<small>4.0★</small></a></div></div></details><!-- NEARBY:END -->
     <a class="toplink" href="#top">回到上方 ↑</a>
   </div>
 </section>
@@ -285,6 +381,7 @@ footer p{margin:6px 0}
     <div class="event"><div class="time">14:00–14:30</div><div><label><input type="checkbox"><span>預約計程車回總社站</span></label><p>依約定時間在遊客中心上車。<i class="tag">交通</i></p></div></div>
     <div class="event"><div class="time">15:00左右</div><div><label><input type="checkbox"><span>JR 回岡山</span></label><p>依當日班次搭車。<i class="tag">交通</i></p></div></div>
     <div class="event"><div class="time">16:00後</div><div><label><input type="checkbox"><span>市區晚餐、休息</span></label><p>健行日早點休息，為隔天保留體力。<i class="tag">用餐</i></p></div></div>
+    <!-- NEARBY:BEGIN --><details class="nearby"><summary>🍽️ 順路推薦（8）<small>點名稱看口袋名單</small></summary><div class="nb-row"><span class="nb-label">健行後晚餐</span><div class="chips"><a class="chip" href="#spot-yakiniku" data-spot="spot-yakiniku"><i class="ldot c-food"></i>焼肉いかがで祥<small>4.6★</small></a><a class="chip" href="#spot-hitorinabe" data-spot="spot-hitorinabe"><i class="ldot c-food"></i>Shabu-shabu Sukiyaki Hitorinabe<small>4.8★</small></a><a class="chip" href="#spot-isshoan" data-spot="spot-isshoan"><i class="ldot c-food"></i>麵酒一照庵 岡山本店<small>4.5★</small></a><a class="chip" href="#spot-koraku" data-spot="spot-koraku"><i class="ldot c-food"></i>Koraku<small>4.3★</small></a></div></div><div class="nb-row"><span class="nb-label">晚上逛超市・藥妝</span><div class="chips"><a class="chip" href="#spot-donki" data-spot="spot-donki"><i class="ldot c-shop"></i>唐吉訶德<small>3.7★</small></a><a class="chip" href="#spot-lamu" data-spot="spot-lamu"><i class="ldot c-shop"></i>LAMU Mart<small>3.8★</small></a><a class="chip" href="#spot-morino" data-spot="spot-morino"><i class="ldot c-shop"></i>森のマルシェ 柳川店<small>3.7★</small></a><a class="chip" href="#spot-watanabe" data-spot="spot-watanabe"><i class="ldot c-shop"></i>Watanabe Seisenkan（わたなべ生鮮館）<small>3.6★</small></a></div></div></details><!-- NEARBY:END -->
     <a class="toplink" href="#top">回到上方 ↑</a>
   </div>
 </section>
@@ -324,6 +421,7 @@ footer p{margin:6px 0}
       <a class="thumb" href="https://commons.wikimedia.org/wiki/File:Achi_Shrine_in_Kurashiki.jpg" target="_blank" rel="noopener" title="📷 Miyuki Meinaka · Public domain"><img loading="lazy" alt="倉敷阿智神社" src="img/330px-Achi_Shrine_in_Kurashiki.jpg" onerror="this.remove()"></a></div>
     <div class="event"><div class="time">16:00–17:00</div><div><label><input type="checkbox"><span>倉敷川黃昏攝影</span></label><p><span data-sun-text="d3">拍黃昏的倉敷川與白壁倒影</span>。<i class="tag">攝影</i></p></div></div>
     <div class="event"><div class="time">17:00–18:00</div><div><label><input type="checkbox"><span>JR 返回岡山</span></label><p>回岡山站後晚餐、休息。<i class="tag">交通</i><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=倉敷駅">📍地圖</a></p></div></div>
+    <!-- NEARBY:BEGIN --><details class="nearby"><summary>🍽️ 順路推薦（6）<small>點名稱看口袋名單</small></summary><div class="nb-row"><span class="nb-label">倉敷美觀地區順路</span><div class="chips"><a class="chip" href="#spot-ohashi" data-spot="spot-ohashi"><i class="ldot c-sight"></i>大橋家住宅<small>4.4★</small></a><a class="chip" href="#spot-hayashi" data-spot="spot-hayashi"><i class="ldot c-shop"></i>林源十郎商店<small>4.1★</small></a><a class="chip" href="#spot-momoko" data-spot="spot-momoko"><i class="ldot c-sweet"></i>倉敷桃子 總本店<small>3.8★</small></a><a class="chip" href="#spot-innsee" data-spot="spot-innsee"><i class="ldot c-shop"></i>inn see 倉敷美觀地区店<small>5.0★</small></a><a class="chip" href="#spot-gelato" data-spot="spot-gelato"><i class="ldot c-shop"></i>gelato pique<small>3.9★</small></a></div></div><div class="nb-row"><span class="nb-label">回程倉敷站旁</span><div class="chips"><a class="chip" href="#spot-mitsui" data-spot="spot-mitsui"><i class="ldot c-shop"></i>三井OUTLET倉敷<small>3.9★</small></a></div></div></details><!-- NEARBY:END -->
     <a class="toplink" href="#top">回到上方 ↑</a>
   </div>
 </section>
@@ -356,9 +454,178 @@ footer p{margin:6px 0}
     <div class="event"><div class="time">14:50左右</div><div><label><input type="checkbox"><span>機場巴士</span></label><p>此為規劃參考班次，請核對當日官方時刻表。<i class="tag">返程</i></p></div></div>
     <div class="event"><div class="time">約15:20</div><div><label><input type="checkbox"><span>抵達岡山機場</span></label><p>辦理報到、安檢與出境。<i class="tag">機場</i><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=岡山桃太郎空港">📍地圖</a></p></div></div>
     <div class="event"><div class="time">16:00前</div><div><label><input type="checkbox"><span>抵達機場（最晚）</span></label><p>IT715 17:55 起飛、19:55 抵達桃園 T1；依台灣虎航規定時間報到。<i class="tag">航班</i></p></div></div>
+    <!-- NEARBY:BEGIN --><details class="nearby"><summary>🍽️ 順路推薦（7）<small>點名稱看口袋名單</small></summary><div class="nb-row"><span class="nb-label">後樂園・岡山城旁（甜點・咖啡）</span><div class="chips"><a class="chip" href="#spot-moyau" data-spot="spot-moyau"><i class="ldot c-sweet"></i>Cafe Moyau<small>4.6★</small></a><a class="chip" href="#spot-frurela" data-spot="spot-frurela"><i class="ldot c-sweet"></i>Frurela<small>4.7★</small></a><a class="chip" href="#spot-chouraku" data-spot="spot-chouraku"><i class="ldot c-sweet"></i>Chourakudou（長樂堂）<small>4.6★</small></a></div></div><div class="nb-row"><span class="nb-label">午餐候選</span><div class="chips"><a class="chip" href="#spot-isshoan" data-spot="spot-isshoan"><i class="ldot c-food"></i>麵酒一照庵 岡山本店<small>4.5★</small></a><a class="chip" href="#spot-komura" data-spot="spot-komura"><i class="ldot c-food"></i>石臼挽 手打蕎麦麺 小mura<small>4.2★</small></a></div></div><div class="nb-row"><span class="nb-label">12:30 岡山站購物</span><div class="chips"><a class="chip" href="#spot-aeon" data-spot="spot-aeon"><i class="ldot c-shop"></i>永旺夢樂城 岡山<small>4.0★</small></a><a class="chip" href="#spot-haremachi" data-spot="spot-haremachi"><i class="ldot c-shop"></i>ハレマチ特区365byタウン情報おかやま<small>3.9★</small></a></div></div></details><!-- NEARBY:END -->
     <a class="toplink" href="#top">回到上方 ↑</a>
   </div>
 </section>
+
+<!-- SPOTS:BEGIN -->
+<section class="spots" id="spots" aria-labelledby="spots-title">
+  <div class="spots-head">
+    <h2 id="spots-title">口袋名單｜岡山・倉敷</h2>
+    <p>32 個餐廳、景點、購物與甜點。評分為整理當時的 Google 評分；營業時間與公休日請出發前再查。</p>
+  </div>
+  <figure class="ovmap">
+    <figcaption><b>🗺️ 各區相對位置</b><span class="legend"><span><i class="ldot c-food"></i>正餐</span><span><i class="ldot c-sight"></i>景點</span><span><i class="ldot c-shop"></i>購物</span><span><i class="ldot c-sweet"></i>甜點</span></span></figcaption>
+    <div class="ovmap-scroll"><svg class="overview-svg" role="img" aria-label="岡山・倉敷各區域與地點相對位置示意圖" viewBox="0 0 1040 430" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="1040" height="430" fill="#f3f7f5" />
+          <path d="M 885 15 Q 895 160 880 265 T 905 420" fill="none" stroke="#b9dce8" stroke-width="18" stroke-linecap="round" />
+          <text x="896" y="42" font-size="11" fill="#4f889c" font-weight="bold">旭川</text>
+          <path d="M 705 130 L 705 335" fill="none" stroke="#c3e3d3" stroke-width="8" stroke-linecap="round" />
+          <text x="712" y="146" font-size="10" fill="#4d8268">西川運河</text>
+          <path d="M 160 250 Q 185 310 215 375" fill="none" stroke="#b9dce8" stroke-width="10" stroke-linecap="round" />
+          <text x="220" y="370" font-size="10" fill="#4f889c">倉敷川</text>
+          <path d="M 40 205 L 330 205 L 480 120 L 650 205 L 1010 205" fill="none" stroke="#9aa8a2" stroke-width="3" stroke-dasharray="7,5" />
+          <path d="M 330 205 L 650 205" fill="none" stroke="#7d8c86" stroke-width="4" />
+          <text x="455" y="222" font-size="11" fill="#5e6b65" font-weight="600">JR 山陽本線（車程約 17 分）</text>
+          <text x="415" y="108" font-size="10" fill="#5e6b65">JR 吉備線（桃太郎線）</text>
+          <rect x="25" y="145" width="285" height="260" rx="16" fill="#ffffff" fill-opacity="0.72" stroke="#b8cbc3" stroke-width="1.5" />
+          <text x="40" y="170" font-size="13" font-weight="bold" fill="#163f36">④ 倉敷美觀地區・三井OUTLET</text>
+          <rect x="135" y="188" width="66" height="22" rx="6" fill="#354f47" />
+          <text x="168" y="203" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">JR 倉敷站</text>
+          <rect x="25" y="20" width="465" height="105" rx="16" fill="#ffffff" fill-opacity="0.72" stroke="#b8cbc3" stroke-width="1.5" />
+          <text x="40" y="45" font-size="13" font-weight="bold" fill="#163f36">⑤ 吉備・總社・鬼城山周邊（西北郊區）</text>
+          <rect x="520" y="145" width="195" height="260" rx="16" fill="#ffffff" fill-opacity="0.72" stroke="#b8cbc3" stroke-width="1.5" />
+          <text x="532" y="170" font-size="13" font-weight="bold" fill="#163f36">① 岡山車站・永旺周邊</text>
+          <rect x="575" y="190" width="76" height="22" rx="6" fill="#354f47" />
+          <text x="613" y="205" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">JR 岡山站</text>
+          <rect x="725" y="165" width="150" height="240" rx="16" fill="#ffffff" fill-opacity="0.72" stroke="#b8cbc3" stroke-width="1.5" />
+          <text x="735" y="188" font-size="12.5" font-weight="bold" fill="#163f36">③ 市中心・天神・柳川</text>
+          <rect x="885" y="145" width="135" height="260" rx="16" fill="#ffffff" fill-opacity="0.72" stroke="#b8cbc3" stroke-width="1.5" />
+          <text x="894" y="170" font-size="12.5" font-weight="bold" fill="#163f36">② 後樂園・岡山城</text>
+          <g class="pin-group" data-id="spot-kibitsu" tabindex="0" role="link" data-area="吉備・總社・鬼城山周邊" data-cat="景點">
+            <circle class="pin-dot" cx="375" cy="82" r="8" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="387" y="86" font-size="11" fill="#1f2421" font-weight="600">吉備津神社</text>
+          </g>
+          <g class="pin-group" data-id="spot-kinojo" tabindex="0" role="link" data-area="吉備・總社・鬼城山周邊" data-cat="景點">
+            <circle class="pin-dot" cx="120" cy="82" r="8" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="132" y="86" font-size="11" fill="#1f2421" font-weight="600">鬼城山遊客中心（總社北側）</text>
+          </g>
+          <g class="pin-group" data-id="spot-mitsui" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="購物">
+            <circle class="pin-dot" cx="110" cy="198" r="8" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="36" y="218" font-size="10.5" fill="#1f2421" font-weight="600">三井OUTLET倉敷</text>
+          </g>
+          <g class="pin-group" data-id="spot-bikan" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="景點">
+            <circle class="pin-dot" cx="170" cy="275" r="9" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="182" y="279" font-size="11" fill="#1f2421" font-weight="700">倉敷美觀地區</text>
+          </g>
+          <g class="pin-group" data-id="spot-ohara" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="景點">
+            <circle class="pin-dot" cx="132" cy="252" r="7.5" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="65" y="255" font-size="10.5" fill="#1f2421">大原美術館</text>
+          </g>
+          <g class="pin-group" data-id="spot-achi" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="景點">
+            <circle class="pin-dot" cx="225" cy="245" r="7.5" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="236" y="249" font-size="10.5" fill="#1f2421">阿智神社</text>
+          </g>
+          <g class="pin-group" data-id="spot-ohashi" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="景點">
+            <circle class="pin-dot" cx="95" cy="285" r="7.5" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="35" y="289" font-size="10.5" fill="#1f2421">大橋家住宅</text>
+          </g>
+          <g class="pin-group" data-id="spot-momoko" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="甜點">
+            <circle class="pin-dot" cx="155" cy="312" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="72" y="316" font-size="10.5" fill="#1f2421">倉敷桃子總本店</text>
+          </g>
+          <g class="pin-group" data-id="spot-hayashi" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="購物">
+            <circle class="pin-dot" cx="195" cy="336" r="7.5" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="206" y="340" font-size="10.5" fill="#1f2421">林源十郎商店</text>
+          </g>
+          <g class="pin-group" data-id="spot-innsee" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="購物">
+            <circle class="pin-dot" cx="145" cy="355" r="7.5" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="58" y="359" font-size="10.5" fill="#1f2421">inn see 倉敷店</text>
+          </g>
+          <g class="pin-group" data-id="spot-gelato" tabindex="0" role="link" data-area="倉敷美觀地區・三井OUTLET" data-cat="購物">
+            <circle class="pin-dot" cx="120" cy="382" r="7.5" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="131" y="386" font-size="10.5" fill="#1f2421">gelato pique</text>
+          </g>
+          <g class="pin-group" data-id="spot-aeon" tabindex="0" role="link" data-area="岡山車站・永旺・西川運河" data-cat="購物">
+            <circle class="pin-dot" cx="590" cy="245" r="8.5" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="530" y="264" font-size="10.5" fill="#1f2421" font-weight="600">永旺夢樂城岡山</text>
+          </g>
+          <g class="pin-group" data-id="spot-haremachi" tabindex="0" role="link" data-area="岡山車站・永旺・西川運河" data-cat="購物">
+            <circle class="pin-dot" cx="622" cy="245" r="7.5" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="530" y="282" font-size="10" fill="#1f2421">ハレマチ特区365 (5F)</text>
+          </g>
+          <g class="pin-group" data-id="spot-public" tabindex="0" role="link" data-area="岡山車站・永旺・西川運河" data-cat="甜點">
+            <circle class="pin-dot" cx="688" cy="312" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="598" y="316" font-size="10.5" fill="#1f2421">PUBLIC BAKERY</text>
+          </g>
+          <g class="pin-group" data-id="spot-lawson" tabindex="0" role="link" data-area="岡山車站・永旺・西川運河" data-cat="購物">
+            <circle class="pin-dot" cx="688" cy="222" r="7" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="642" y="226" font-size="10" fill="#1f2421">LAWSON</text>
+          </g>
+          <g class="pin-group" data-id="spot-merci" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="甜點">
+            <circle class="pin-dot" cx="795" cy="208" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="806" y="212" font-size="10" fill="#1f2421">Merci life (天神)</text>
+          </g>
+          <g class="pin-group" data-id="spot-isshoan" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="正餐">
+            <circle class="pin-dot" cx="745" cy="232" r="8" fill="#d96b27" stroke="#fff" stroke-width="2" />
+            <text x="756" y="236" font-size="10.5" fill="#1f2421" font-weight="600">麵酒一照庵</text>
+          </g>
+          <g class="pin-group" data-id="spot-komura" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="正餐">
+            <circle class="pin-dot" cx="785" cy="252" r="7.5" fill="#d96b27" stroke="#fff" stroke-width="2" />
+            <text x="796" y="256" font-size="10" fill="#1f2421">蕎麥麵 小mura</text>
+          </g>
+          <g class="pin-group" data-id="spot-morino" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="購物">
+            <circle class="pin-dot" cx="742" cy="272" r="7" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="752" y="276" font-size="10" fill="#1f2421">森のマルシェ柳川</text>
+          </g>
+          <g class="pin-group" data-id="spot-yakiniku" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="正餐">
+            <circle class="pin-dot" cx="745" cy="296" r="7.5" fill="#d96b27" stroke="#fff" stroke-width="2" />
+            <text x="756" y="300" font-size="10" fill="#1f2421">焼肉いかがで祥</text>
+          </g>
+          <g class="pin-group" data-id="spot-hitorinabe" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="正餐">
+            <circle class="pin-dot" cx="745" cy="318" r="7.5" fill="#d96b27" stroke="#fff" stroke-width="2" />
+            <text x="756" y="322" font-size="10" fill="#1f2421">Hitorinabe 涮涮鍋</text>
+          </g>
+          <g class="pin-group" data-id="spot-koraku" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="正餐">
+            <circle class="pin-dot" cx="812" cy="338" r="7.5" fill="#d96b27" stroke="#fff" stroke-width="2" />
+            <text x="822" y="342" font-size="10" fill="#1f2421">Koraku拉麵</text>
+          </g>
+          <g class="pin-group" data-id="spot-mozart" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="甜點">
+            <circle class="pin-dot" cx="812" cy="358" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="822" y="362" font-size="10" fill="#1f2421">Mozart西點</text>
+          </g>
+          <g class="pin-group" data-id="spot-donki" tabindex="0" role="link" data-area="市中心・天神・柳川・縣廳通" data-cat="購物">
+            <circle class="pin-dot" cx="742" cy="382" r="7" fill="#2b8a57" stroke="#fff" stroke-width="2" />
+            <text x="752" y="386" font-size="10" fill="#1f2421">唐吉訶德 / LAMU / 生鮮館</text>
+          </g>
+          <g class="pin-group" data-id="spot-korakuen" tabindex="0" role="link" data-area="後樂園・岡山城・丸之內" data-cat="景點">
+            <circle class="pin-dot" cx="932" cy="212" r="8.5" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="943" y="216" font-size="11" fill="#1f2421" font-weight="700">岡山後樂園</text>
+          </g>
+          <g class="pin-group" data-id="spot-castle" tabindex="0" role="link" data-area="後樂園・岡山城・丸之內" data-cat="景點">
+            <circle class="pin-dot" cx="925" cy="252" r="8.5" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="936" y="256" font-size="11" fill="#1f2421" font-weight="700">岡山城</text>
+          </g>
+          <g class="pin-group" data-id="spot-moyau" tabindex="0" role="link" data-area="後樂園・岡山城・丸之內" data-cat="甜點">
+            <circle class="pin-dot" cx="910" cy="286" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="921" y="290" font-size="10.5" fill="#1f2421">Cafe Moyau</text>
+          </g>
+          <g class="pin-group" data-id="spot-frurela" tabindex="0" role="link" data-area="後樂園・岡山城・丸之內" data-cat="甜點">
+            <circle class="pin-dot" cx="910" cy="316" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="921" y="320" font-size="10.5" fill="#1f2421">Frurela 聖代</text>
+          </g>
+          <g class="pin-group" data-id="spot-chouraku" tabindex="0" role="link" data-area="後樂園・岡山城・丸之內" data-cat="甜點">
+            <circle class="pin-dot" cx="910" cy="346" r="7.5" fill="#c44569" stroke="#fff" stroke-width="2" />
+            <text x="921" y="350" font-size="10.5" fill="#1f2421">Chourakudou</text>
+          </g>
+          <g class="pin-group" data-id="spot-useki" tabindex="0" role="link" data-area="後樂園・岡山城・丸之內" data-cat="景點">
+            <circle class="pin-dot" cx="910" cy="378" r="7" fill="#246eb9" stroke="#fff" stroke-width="2" />
+            <text x="921" y="382" font-size="10" fill="#1f2421">USEKI NO IORI</text>
+          </g>
+        </svg></div>
+    <div class="ovmap-tip">示意圖，非實際比例；點圓點跳到該地點。倉敷站⇄岡山站搭 JR 約 17 分鐘。<span class="swipe">← 可左右滑動 →</span></div>
+  </figure>
+  <div class="spot-controls">
+    <div class="search-row"><input id="spotSearch" type="search" placeholder="搜尋店名、類型或備註（例如：拉麵、聖代、超市）" aria-label="搜尋口袋名單"><span id="spotStats" class="muted">顯示 32 / 32</span></div>
+    <div class="frow" id="catBtns" role="group" aria-label="依類型篩選"><button type="button" class="fbtn active" data-cat="ALL">全部 (32)</button><button type="button" class="fbtn" data-cat="正餐">🍜 正餐 (5)</button><button type="button" class="fbtn" data-cat="景點">⛩️ 景點／住宿 (9)</button><button type="button" class="fbtn" data-cat="購物">🛍️ 購物／超市 (11)</button><button type="button" class="fbtn" data-cat="甜點">🍰 甜點／咖啡 (7)</button></div>
+    <div class="frow" id="areaBtns" role="group" aria-label="依地區篩選"><button type="button" class="fbtn active" data-area="ALL">全部地區</button><button type="button" class="fbtn" data-area="岡山車站・永旺・西川運河">① 岡山車站・永旺・西川運河 (4)</button><button type="button" class="fbtn" data-area="後樂園・岡山城・丸之內">② 後樂園・岡山城・丸之內 (6)</button><button type="button" class="fbtn" data-area="市中心・天神・柳川・縣廳通">③ 市中心・天神・柳川・縣廳通 (11)</button><button type="button" class="fbtn" data-area="倉敷美觀地區・三井OUTLET">④ 倉敷美觀地區・三井OUTLET (9)</button><button type="button" class="fbtn" data-area="吉備・總社・鬼城山周邊">⑤ 吉備・總社・鬼城山周邊 (2)</button></div>
+  </div>
+  <div id="spotList"><div class="spot-group" data-area="岡山車站・永旺・西川運河"><h3>① 岡山車站・永旺・西川運河<small>4 個地點</small></h3><div class="spot-grid"><article class="spot" id="spot-aeon" data-cat="購物" data-area="岡山車站・永旺・西川運河"><div class="spot-top"><h4>永旺夢樂城 岡山</h4><span class="rating">4.0★<small>(14,711)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">大型商場</span></div><p>岡山車站直結的大型購物中心，逛街、用餐與雨天備案首選。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B0%B8%E6%97%BA%E5%A4%A2%E6%A8%82%E5%9F%8E%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-haremachi" data-cat="購物" data-area="岡山車站・永旺・西川運河"><div class="spot-top"><h4>ハレマチ特区365byタウン情報おかやま</h4><span class="rating">3.9★<small>(90)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">在地選物／伴手禮</span></div><p>位於永旺夢樂城 5 樓，主打岡山在地特色小物、雜貨與伴手禮選物。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%83%AC%E3%83%9E%E3%83%81%E7%89%B9%E5%8C%BA365%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-public" data-cat="甜點" data-area="岡山車站・永旺・西川運河"><div class="spot-top"><h4>PUBLIC BAKERY</h4><span class="rating">4.5★<small>(281)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">¥1,000-2,000</span></div><p>西川運河畔的人氣麵包店，法式料理背景主廚製作，適合當早餐或散步順路買。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=PUBLIC%20BAKERY%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-lawson" data-cat="購物" data-area="岡山車站・永旺・西川運河"><div class="spot-top"><h4>LAWSON Okayama Symphony Store</h4><span class="rating">3.2★<small>(51)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">便利商店</span></div><p>市區便利商店補給點，方便買飲料、點心或處理日常超商需求。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=LAWSON%20Okayama%20Symphony%20Store">📍 Google Maps</a></article></div></div><div class="spot-group" data-area="後樂園・岡山城・丸之內"><h3>② 後樂園・岡山城・丸之內<small>6 個地點</small></h3><div class="spot-grid"><article class="spot" id="spot-korakuen" data-cat="景點" data-area="後樂園・岡山城・丸之內"><div class="spot-top"><h4>岡山後樂園</h4><span class="rating">4.4★<small>(17,306)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">日式庭園</span><a class="planbadge" href="#day4">📅 第四天行程</a></div><p>日本三大名園之一，安排庭園散步、看造景與水池的核心景點。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B2%A1%E5%B1%B1%E5%BE%8C%E6%A8%82%E5%9C%92">📍 Google Maps</a></article><article class="spot" id="spot-castle" data-cat="景點" data-area="後樂園・岡山城・丸之內"><div class="spot-top"><h4>岡山城</h4><span class="rating">4.3★<small>(10,870)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">歷史城堡</span><a class="planbadge" href="#day4">📅 第四天行程</a></div><p>黑瓦外觀具特色的「烏城」，就在後樂園旁邊，適合排在一起半日遊。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B2%A1%E5%B1%B1%E5%9F%8E">📍 Google Maps</a></article><article class="spot" id="spot-useki" data-cat="景點" data-area="後樂園・岡山城・丸之內"><div class="spot-top"><h4>USEKI NO IORI Okayama Castle Town Hotel</h4><span class="rating muted">旅宿點</span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">城下町旅宿</span></div><p>位於岡山城下町附近的旅宿點，方便體驗城區周邊環境與住宿參考。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=USEKI%20NO%20IORI%20Okayama%20Castle%20Town">📍 Google Maps</a></article><article class="spot" id="spot-moyau" data-cat="甜點" data-area="後樂園・岡山城・丸之內"><div class="spot-top"><h4>Cafe Moyau</h4><span class="rating">4.6★<small>(410)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">¥1,000-2,000</span></div><p>後樂園與旭川河畔旁的古民家咖啡館，氛圍悠閒，適合逛完庭園坐下來休息。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Cafe%20Moyau%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-frurela" data-cat="甜點" data-area="後樂園・岡山城・丸之內"><div class="spot-top"><h4>Frurela</h4><span class="rating">4.7★<small>(177)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">¥1,000-2,000</span></div><p>位於丸之內的無添加甜點／水果聖代店，想吃岡山鮮果聖代時的重點名單。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Frurela%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-chouraku" data-cat="甜點" data-area="後樂園・岡山城・丸之內"><div class="spot-top"><h4>Chourakudou（長樂堂）</h4><span class="rating">4.6★<small>(139)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">日式點心</span></div><p>岡山城與後樂園附近的和菓子店，主打大福、麻糬等日式點心與抹茶體驗。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Chourakudou%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article></div></div><div class="spot-group" data-area="市中心・天神・柳川・縣廳通"><h3>③ 市中心・天神・柳川・縣廳通<small>11 個地點</small></h3><div class="spot-grid"><article class="spot" id="spot-isshoan" data-cat="正餐" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>麵酒一照庵 岡山本店</h4><span class="rating">4.5★<small>(1,848)</small></span></div><div class="spot-meta"><span class="ctag c-food">🍜 正餐</span><span class="sbadge">拉麵</span><span class="sbadge">¥1,000-2,000</span></div><p>岡山高人氣拉麵名店，想吃一碗代表性拉麵時的重點候選。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%BA%B5%E9%85%92%E4%B8%80%E7%85%A7%E5%BA%B5%20%E5%B2%A1%E5%B1%B1%E6%9C%AC%E5%BA%97">📍 Google Maps</a></article><article class="spot" id="spot-yakiniku" data-cat="正餐" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>焼肉いかがで祥</h4><span class="rating">4.6★<small>(168)</small></span></div><div class="spot-meta"><span class="ctag c-food">🍜 正餐</span><span class="sbadge">日式燒肉</span><span class="sbadge">¥3,000-6,000</span></div><p>中山下一帶的燒肉店，主打和牛／燒肉與小酌氛圍，適合晚餐吃肉犒賞自己。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%BC%E8%82%89%E3%81%84%E3%81%8B%E3%81%8C%E3%81%A7%E7%A5%A5%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-koraku" data-cat="正餐" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>Koraku</h4><span class="rating">4.3★<small>(650)</small></span></div><div class="spot-meta"><span class="ctag c-food">🍜 正餐</span><span class="sbadge">拉麵</span><span class="sbadge">¥1-1,000</span></div><p>縣廳通附近的拉麵店，以煮干湯頭與早鳥營業聞名，適合早午餐或清爽系拉麵。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Koraku%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-komura" data-cat="正餐" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>石臼挽 手打蕎麦麺 小mura</h4><span class="rating">4.2★<small>(251)</small></span></div><div class="spot-meta"><span class="ctag c-food">🍜 正餐</span><span class="sbadge">手打蕎麥麵</span></div><p>蕃山町的手打蕎麥麵店，主打石臼現磨手工麵與天婦羅，適合想吃清爽日式麵食。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E8%87%BC%E6%8C%BD%20%E6%89%8B%E6%89%93%E8%95%8E%E9%BA%A5%E9%BA%BA%20%E5%B0%8Fmura%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-hitorinabe" data-cat="正餐" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>Shabu-shabu Sukiyaki Hitorinabe</h4><span class="rating">4.8★<small>(673)</small></span></div><div class="spot-meta"><span class="ctag c-food">🍜 正餐</span><span class="sbadge">涮涮鍋／壽喜燒</span><span class="sbadge">¥4,000-10,000</span></div><p>高評價的一人鍋涮涮鍋／壽喜燒店，適合想吃高質感鍋物或牛肉時參考。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Shabu-shabu%20Sukiyaki%20Hitorinabe%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-mozart" data-cat="甜點" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>Mozart</h4><span class="rating">4.3★<small>(804)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">蛋糕店</span></div><p>縣廳通站附近的老字號西點蛋糕店，適合外帶蛋糕或下午茶點心。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Mozart%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-merci" data-cat="甜點" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>Merci life organics café 岡山天神店</h4><span class="rating">3.8★<small>(372)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">¥1,000-2,000</span></div><p>天神町的烘焙與咖啡店，主打天然食材麵包與輕食咖啡，適合早午餐或買麵包。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Merci%20life%20organics%20cafe%20%E5%B2%A1%E5%B1%B1%E5%A4%A9%E7%A5%9E%E5%BA%97">📍 Google Maps</a></article><article class="spot" id="spot-morino" data-cat="購物" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>森のマルシェ 柳川店</h4><span class="rating">3.7★<small>(140)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">超級市場</span></div><p>柳川／中山下一帶的超市，適合逛逛在地生鮮、水果與日常食品。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A3%AE%E3%81%AE%E3%83%9E%E3%83%AB%E3%82%B7%E3%82%A7%20%E6%9F%B3%E5%B7%9D%E5%BA%97">📍 Google Maps</a></article><article class="spot" id="spot-donki" data-cat="購物" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>唐吉訶德</h4><span class="rating">3.7★<small>(2,263)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">特賣場／藥妝零食</span></div><p>採買伴手禮、零食、藥妝與雜貨的便利據點。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%94%90%E5%90%89%E8%A8%B6%E5%BE%B7%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-lamu" data-cat="購物" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>LAMU Mart</h4><span class="rating">3.8★<small>(151)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">平價超級市場</span></div><p>平價超市選擇，適合採買飲料、零食或高 CP 值日常用品。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=LAMU%20Mart%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article><article class="spot" id="spot-watanabe" data-cat="購物" data-area="市中心・天神・柳川・縣廳通"><div class="spot-top"><h4>Watanabe Seisenkan（わたなべ生鮮館）</h4><span class="rating">3.6★<small>(272)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">在地生鮮超市</span></div><p>岡山在地生鮮超市，想看在地食材與平價生鮮時可順路逛逛。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%8F%E3%81%9F%E3%81%AA%E3%81%B9%E7%94%9F%E9%AE%AE%E9%A4%A8%20%E5%B2%A1%E5%B1%B1">📍 Google Maps</a></article></div></div><div class="spot-group" data-area="倉敷美觀地區・三井OUTLET"><h3>④ 倉敷美觀地區・三井OUTLET<small>9 個地點</small></h3><div class="spot-grid"><article class="spot" id="spot-bikan" data-cat="景點" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>倉敷美觀地區</h4><span class="rating">4.4★<small>(28,403)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">運河老街</span><a class="planbadge" href="#day3">📅 第三天行程</a></div><p>運河與白壁老街景致最具代表性的倉敷核心區，適合慢慢散步拍照。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%80%89%E6%95%B7%E7%BE%8E%E8%A7%80%E5%9C%B0%E5%8D%80">📍 Google Maps</a></article><article class="spot" id="spot-ohara" data-cat="景點" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>大原美術館</h4><span class="rating">4.4★<small>(3,472)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">藝術博物館</span><a class="planbadge" href="#day3">📅 第三天行程</a></div><p>美觀地區內指標性美術館，喜歡西洋與近代藝術作品時值得排入。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E5%8E%9F%E7%BE%8E%E8%A1%93%E9%A4%A8">📍 Google Maps</a></article><article class="spot" id="spot-ohashi" data-cat="景點" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>大橋家住宅</h4><span class="rating">4.4★<small>(286)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">歷史町家</span></div><p>美觀地區的傳統歷史宅邸，適合想感受江戶時代建築與生活歷史時參觀。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E6%A9%8B%E5%AE%B6%E4%BD%8F%E5%AE%85%20%E5%80%89%E6%95%B7">📍 Google Maps</a></article><article class="spot" id="spot-achi" data-cat="景點" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>阿智神社</h4><span class="rating">4.4★<small>(2,554)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">神社</span><a class="planbadge" href="#day3">📅 第三天行程</a></div><p>位在美觀地區旁的高台神社，走上去可俯瞰倉敷街景，適合順道參拜。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%98%BF%E6%99%BA%E7%A5%9E%E7%A4%BE%20%E5%80%89%E6%95%B7">📍 Google Maps</a></article><article class="spot" id="spot-hayashi" data-cat="購物" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>林源十郎商店</h4><span class="rating">4.1★<small>(622)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">生活選物商場</span></div><p>美觀地區的複合式生活選物與餐飲空間，適合挑生活道具與特色雜貨。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9E%97%E6%BA%90%E5%8D%81%E9%83%8E%E5%95%86%E5%BA%97">📍 Google Maps</a></article><article class="spot" id="spot-innsee" data-cat="購物" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>inn see 倉敷美觀地区店</h4><span class="rating">5.0★<small>(31)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">時裝選物店</span></div><p>美觀地區內的服飾選物店，高評價小店，適合逛逛服飾單品。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=inn%20see%20%E5%80%89%E6%95%B7%E7%BE%8E%E8%A6%B3%E5%9C%B0%E5%8C%BA%E5%BA%97">📍 Google Maps</a></article><article class="spot" id="spot-gelato" data-cat="購物" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>gelato pique</h4><span class="rating">3.9★<small>(28)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">居家服／服飾</span></div><p>主打柔軟居家服與針織單品的品牌，適合逛街順路挑居家服或送禮。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=gelato%20pique%20%E5%80%89%E6%95%B7">📍 Google Maps</a></article><article class="spot" id="spot-momoko" data-cat="甜點" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>倉敷桃子 總本店</h4><span class="rating">3.8★<small>(638)</small></span></div><div class="spot-meta"><span class="ctag c-sweet">🍰 甜點</span><span class="sbadge">¥2,000-3,000</span></div><p>美觀地區知名水果甜點店，留意當季水果聖代、冰品與伴手禮。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%80%89%E6%95%B7%E6%A1%83%E5%AD%90%20%E7%B8%BD%E6%9C%AC%E5%BA%97">📍 Google Maps</a></article><article class="spot" id="spot-mitsui" data-cat="購物" data-area="倉敷美觀地區・三井OUTLET"><div class="spot-top"><h4>三井OUTLET倉敷</h4><span class="rating">3.9★<small>(6,721)</small></span></div><div class="spot-meta"><span class="ctag c-shop">🛍️ 購物</span><span class="sbadge">Outlet 商場</span></div><p>就在倉敷站旁的 Outlet，適合安排半天逛品牌折扣與採買。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E4%BA%95OUTLET%E5%80%89%E6%95%B7">📍 Google Maps</a></article></div></div><div class="spot-group" data-area="吉備・總社・鬼城山周邊"><h3>⑤ 吉備・總社・鬼城山周邊<small>2 個地點</small></h3><div class="spot-grid"><article class="spot" id="spot-kibitsu" data-cat="景點" data-area="吉備・總社・鬼城山周邊"><div class="spot-top"><h4>吉備津神社 三備一宮（備中國一之宮）</h4><span class="rating">4.4★<small>(7,922)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">歷史神社</span><a class="planbadge" href="#day3">📅 第三天行程</a></div><p>歷史悠久的備中國一之宮，以長迴廊與建築特色聞名，適合吉備路順遊。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%89%E5%82%99%E6%B4%A5%E7%A5%9E%E7%A4%BE">📍 Google Maps</a></article><article class="spot" id="spot-kinojo" data-cat="景點" data-area="吉備・總社・鬼城山周邊"><div class="spot-top"><h4>鬼城山ビジターセンター</h4><span class="rating">3.9★<small>(475)</small></span></div><div class="spot-meta"><span class="ctag c-sight">⛩️ 景點</span><span class="sbadge">鬼之城遊客中心</span><a class="planbadge" href="#day2">📅 第二天行程</a></div><p>鬼之城入口處的展示與導覽中心，適合逛鬼城山遺址前先掌握路線與背景。</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AC%BC%E5%9F%8E%E5%B1%B1%E3%83%93%E3%82%B8%E3%82%BF%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC">📍 Google Maps</a></article></div></div></div>
+  <p id="spotEmpty" class="muted" hidden>找不到符合條件的地點，試試清除搜尋或切換篩選。</p>
+  <a class="toplink" href="#top">回到上方 ↑</a>
+</section>
+<!-- SPOTS:END -->
 
 <!-- ============ PREP ============ -->
 <section class="card" id="prep">
@@ -394,10 +661,24 @@ footer p{margin:6px 0}
   </ul>
 </section>
 
+<!-- SHOP:BEGIN -->
+<section class="card" id="shop" aria-labelledby="shop-title">
+  <h3 id="shop-title">🛒 必買購物清單 <small class="muted" id="shopStats"></small></h3>
+  <form id="shopForm" class="shop-form">
+    <input id="shopName" type="text" placeholder="要買什麼（例如：白桃果凍）" aria-label="品項" required maxlength="80">
+    <input id="shopStore" type="text" placeholder="在哪買（可空白）" aria-label="店家" maxlength="60">
+    <button class="btn" type="submit">＋ 新增</button>
+  </form>
+  <ul id="shopList" class="shop-list"></ul>
+  <button class="btn" type="button" id="shopClear">清除已勾選</button>
+</section>
+<!-- SHOP:END -->
+
 <footer>
   <p>勾選框可直接點選標記完成，會自動記在這台裝置的瀏覽器。時間是行程規劃時段，出發前仍須核對 JR、巴士、渡輪及美術館公告。</p>
   <p>天氣：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0），預報約涵蓋未來 16 天。日出日落與攝影時刻由頁面依經緯度計算（太陽高度：日出日落 −0.833°、黃金時刻 +6°、藍調 −4°～−8°），誤差約 1–2 分鐘。</p>
   <p>照片：Wikimedia Commons，作者與授權標示於各圖，點圖可看原始檔案頁。</p>
+  <p>口袋名單的評分為整理當時的 Google 評分，僅供參考；營業時間與公休日請以店家公告為準。購物清單只存在這台裝置的瀏覽器。</p>
 </footer>
 </main>
 
@@ -676,9 +957,9 @@ footer p{margin:6px 0}
       });
     });
     $("#resetChecks").addEventListener("click", function () {
-      if (!confirm("清除所有行程與攜帶清單的勾選？")) return;
+      if (!confirm("清除所有行程與攜帶清單的勾選？（購物清單不受影響）")) return;
       checks = {}; store.del(CK);
-      $$("input[type=checkbox]").forEach(function (b) { b.checked = false; });
+      $$(".day input[type=checkbox], #pack input[type=checkbox]").forEach(function (b) { b.checked = false; });
       updateProgress();
     });
     updateProgress();
@@ -730,11 +1011,123 @@ footer p{margin:6px 0}
       Object.keys(visible).forEach(function (id) { if (visible[id] > bestH) { bestH = visible[id]; best = id; } });
       tabs.forEach(function (t) { t.classList.toggle("active", !!best && t.getAttribute("href") === "#" + best); });
     }, { rootMargin: "-70px 0px -35% 0px", threshold: [0, .1, .25, .5, .75, 1] });
-    $$(".day").forEach(function (s) { io.observe(s); });
+    $$(".day, #spots").forEach(function (s) { io.observe(s); });
+  }
+
+  /* ---------- 口袋名單: filters, search, jump to a card ---------- */
+  function initSpots() {
+    var list = $("#spotList");
+    if (!list) return;
+    var spots = $$(".spot", list), groups = $$(".spot-group", list), pins = $$("#spots .pin-group");
+    var search = $("#spotSearch"), state = { cat: "ALL", area: "ALL", q: "" };
+    var rows = { cat: $$("#catBtns .fbtn"), area: $$("#areaBtns .fbtn") };
+
+    function setActive(key, value) {
+      state[key] = value;
+      rows[key].forEach(function (b) {
+        var on = b.getAttribute("data-" + key) === value;
+        b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function apply() {
+      var q = state.q.trim().toLowerCase(), shown = 0;
+      spots.forEach(function (s) {
+        var ok = (state.cat === "ALL" || s.getAttribute("data-cat") === state.cat) &&
+                 (state.area === "ALL" || s.getAttribute("data-area") === state.area) &&
+                 (!q || (s.textContent + " " + s.getAttribute("data-area")).toLowerCase().indexOf(q) >= 0);
+        s.hidden = !ok; if (ok) shown++;
+      });
+      groups.forEach(function (g) { g.hidden = !$$(".spot", g).some(function (s) { return !s.hidden; }); });
+      pins.forEach(function (p) { var c = document.getElementById(p.getAttribute("data-id")); p.classList.toggle("off", !c || c.hidden); });
+      $("#spotStats").textContent = "顯示 " + shown + " / " + spots.length;
+      $("#spotEmpty").hidden = shown > 0;
+    }
+    function showSpot(id) {
+      var card = document.getElementById(id);
+      if (!card || !card.classList.contains("spot")) return;
+      if (card.hidden) { setActive("cat", "ALL"); setActive("area", "ALL"); search.value = ""; state.q = ""; apply(); }
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+      setTimeout(function () { card.classList.remove("flash"); }, 2400);
+    }
+
+    ["cat", "area"].forEach(function (key) {
+      rows[key].forEach(function (b) { b.addEventListener("click", function () { setActive(key, b.getAttribute("data-" + key)); apply(); }); });
+      setActive(key, "ALL");
+    });
+    search.addEventListener("input", function () { state.q = search.value; apply(); });
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target : e.target.parentNode;
+      var chip = t.closest("[data-spot]");
+      if (chip) { e.preventDefault(); showSpot(chip.getAttribute("data-spot")); return; }
+      var pin = t.closest(".pin-group");
+      if (pin) showSpot(pin.getAttribute("data-id"));
+    });
+    pins.forEach(function (p) {
+      p.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showSpot(p.getAttribute("data-id")); }
+      });
+    });
+    apply();
+  }
+
+  /* ---------- shopping list (same storage key as the original spots page) ---------- */
+  function initShop() {
+    var KEY = "okayama_kurashiki_shopping_list_v1";
+    var DEFAULTS = [
+      { id: 1, name: "岡山白桃／麝香葡萄相關伴手禮", store: "永旺夢樂城 / 倉敷桃子", checked: false },
+      { id: 2, name: "藥妝與零食補貨", store: "唐吉訶德", checked: false },
+      { id: 3, name: "岡山・倉敷在地特色生活雜貨", store: "ハレマチ特区365 / 林源十郎商店", checked: false }
+    ];
+    var listEl = $("#shopList");
+    if (!listEl) return;
+    var items = store.get(KEY, null);
+    items = Array.isArray(items) ? items.filter(function (i) { return i && typeof i.name === "string"; }) : DEFAULTS.slice();
+
+    function save() { store.set(KEY, items); }
+    function stats() {
+      var done = items.filter(function (i) { return i.checked; }).length;
+      $("#shopStats").textContent = "已買 " + done + "/" + items.length;
+    }
+    function render() {
+      listEl.textContent = "";
+      if (!items.length) {
+        var empty = document.createElement("li"); empty.className = "shop-empty"; empty.textContent = "還沒有項目，從上面新增。";
+        listEl.appendChild(empty);
+      }
+      items.forEach(function (it) {
+        var li = document.createElement("li"), label = document.createElement("label");
+        var cb = document.createElement("input"), span = document.createElement("span");
+        cb.type = "checkbox"; cb.checked = !!it.checked;
+        cb.addEventListener("change", function () { it.checked = cb.checked; save(); stats(); });
+        span.textContent = it.name;
+        if (it.store) { var sm = document.createElement("small"); sm.textContent = "📍 " + it.store; span.appendChild(sm); }
+        label.appendChild(cb); label.appendChild(span);
+        var del = document.createElement("button");
+        del.type = "button"; del.className = "shop-del"; del.textContent = "✕"; del.setAttribute("aria-label", "刪除 " + it.name);
+        del.addEventListener("click", function () { items = items.filter(function (x) { return x !== it; }); save(); render(); });
+        li.appendChild(label); li.appendChild(del); listEl.appendChild(li);
+      });
+      stats();
+    }
+    $("#shopForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("#shopName").value.trim(), where = $("#shopStore").value.trim();
+      if (!name) return;
+      items.push({ id: Date.now(), name: name, store: where, checked: false });
+      save(); render();
+      $("#shopName").value = ""; $("#shopStore").value = ""; $("#shopName").focus();
+    });
+    $("#shopClear").addEventListener("click", function () {
+      items = items.filter(function (i) { return !i.checked; }); save(); render();
+    });
+    render();
   }
 
   initDate();
   initChecks();
+  initSpots();
+  initShop();
   initSpy();
   renderAll();
   loadWeather();
